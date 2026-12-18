@@ -1,0 +1,54 @@
+THIRD-PARTY NOTICES — agent-pentest (artex-port + tools)
+
+Overall license: GNU Affero General Public License v3.0 (AGPL-3.0).
+See ../LICENSE (package root) and LICENSE (this directory). This package is a derivation/adaptation of the
+upstream works below; modifications are stated in THIRD-PARTY-NOTICES + CHANGES.md (AGPL-3.0 section 5).
+
+1. vibe-pentest — AGPL-3.0
+   Author: helloworld | version 1.0.25 | source: https://github.com/ok-helloworld/vibe-pentest
+   (mirror: https://gitee.com/ok-helloworld/vibe-pentest)
+   Included files (tools/report/): generate_report.py, report_renderers/generate_html.py,
+   report_renderers/generate_word.py, references/report-json-format.md, references/pentest_json_spec.md,
+   SKILL.md (version stub for renderers).
+   Modifications: files relocated under tools/report/; added README.md and SKILL.md stub; scripts unchanged.
+   tools/report_from_graph.py (our adapter) drives them from graph state.json.
+   License text: AGPL-3.0 (LICENSE).
+
+2. usestrix/strix — Apache-2.0
+   Source: https://github.com/usestrix/strix
+   Skill files marked `license: Apache-2.0` in frontmatter (api-security-testing, application-security-testing,
+   web-app-penetration-testing, owasp-top-10-testing) follow the strix skill format and wording.
+   The api-recon method also originates from the ARTEX line (derived from strix); see api-recon/FIXES.md.
+   Apache License 2.0 copy: LICENSES/Apache-2.0.txt. Attribution: strix authors; see upstream repository NOTICE.
+   Modifications: translated/adapted to the local workflow; api-recon method condensed into local docs.
+
+3. ARTEX (Autumn-27/ARTEX) — AGPL-3.0
+   Upstream: https://github.com/Autumn-27/ARTEX（其衍生线 ARTEX-Pro 同源同许可）
+   Method cards (api-recon/, vuln-test/, authz-test/), orchestration concepts (planner / worker / graph state,
+   PLANNER-SKILL.md excerpts) and several method criteria originate from ARTEX.
+   Modifications: no Go source copied; orchestration re-implemented as file-based skill docs + Python/Node tools;
+   local criteria/clauses added (diagnostic discipline, Nday component evaluation, egress gate and named egress
+   profiles, report pipeline, test-card coverage / deepening / test-account clauses, selftests, path adaptations).
+   License text: AGPL-3.0 (LICENSE).
+
+4. BaaRai/ARTEX — AGPL-3.0 (https://github.com/BaaRai/ARTEX) — read for analysis only; no files included.
+
+5. OWASP Foundation — OWASP Top 10:2025 / OWASP API Security Top 10:2023
+   Attribution: (c) OWASP Foundation (https://owasp.org/).
+   License: CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/) and CC BY-SA 4.0
+   (https://creativecommons.org/licenses/by-sa/4.0/). Stated in owasp-top-10-testing/SKILL.md frontmatter;
+   CC-BY-SA material remains under CC-BY-SA 4.0 (share-alike preserved).
+
+6. zhaoxuya520/reverse-skill — MIT
+   Source: https://github.com/zhaoxuya520/reverse-skill
+   Attribution only: authorized-pentest-router/SKILL.md references its task-type recognition and tool-routing
+   ideas; no code copied. License: MIT.
+
+7. Wordlists
+   tools/wordlists/common.txt — danielmiessler/SecLists, Discovery/Web-Content/common.txt, MIT (byte-identical)
+   tools/wordlists/Common-DB-Backups.txt — danielmiessler/SecLists, Discovery/Web-Content/Common-DB-Backups.txt, MIT
+   Other wordlists whose upstream license could not be confirmed are NOT included in this package.
+   SecLists license: MIT — tools/wordlists/LICENSE-SecLists.txt
+
+Security note: no API keys, proxy credentials, customer data or live target data are shipped.
+Configure tools/config/http_test.json yourself; a sanitized template is shipped as tools/config/http_test.template.json.

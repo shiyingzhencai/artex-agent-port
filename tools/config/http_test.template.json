@@ -1,0 +1,21 @@
+{
+  "proxy": {
+    "enabled": false,
+    "scheme": "http",
+    "tunnel": "",
+    "username": "",
+    "password": ""
+  },
+  "egress_profiles": {
+    "_comment": "按名定义多个出口：proxy=代理 URL（socks5://… 或 http://…）；mode=direct 全直连；mode=pool 用上面默认池。示例：",
+    "exampleA": {
+      "proxy": "socks5://user:pass@host:1080"
+    },
+    "exampleB": {
+      "mode": "direct"
+    },
+    "examplePool": {
+      "mode": "pool"
+    }
+  }
+}
