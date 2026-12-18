@@ -70,12 +70,6 @@ artex-agent-port/
 - `selftest_report_pipeline.py`：合成 state 端到端 + 闸门；可用 `SELFTEST_STATE=<task>/graph/state.json` 追加样本 state 端到端
 - `selftest_reconctl.py` / `selftest_build_s3_queue.py` / `selftest_rich_payload.py`：需外部夹具工作区
 
-## 已知限制
-
-- 旧规则面工具（`reconctl.py` / `recon_bundle.py` / `closeout_check.py` / `matrix_audit.py` / `todo_audit.py`）依赖 `rules-src` 规则面（未随包）；
-  核心流程（AUTO-LOOP + graph_orch + api-recon/vuln-test/authz-test + http_test/egress_gate + report_from_graph）不依赖它们。
-- 夹具工作区、nuclei 模板、未确认许可的词表未随包。
-
 ## 许可
 
 AGPL-3.0（全文见 `LICENSE`）。第三方归属与修改声明见 `artex-port/THIRD-PARTY-NOTICES.txt` 与 `CHANGES.md`。
